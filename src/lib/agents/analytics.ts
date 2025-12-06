@@ -44,10 +44,10 @@ export class AnalyticsAgent {
     const geminiApiKey = process.env.GEMINI_API_KEY || '';
     this.gemini = new GeminiService(geminiApiKey);
     
-    // Use the schema.table format for Firebolt queries
-    // Default schema is 'public' if not specified
-    const schema = process.env.FIREBOLT_SCHEMA || 'public';
-    this.tableName = `${schema}.ecommerce`;
+    // Use the schema.table format for Firebolt queries if schema is specified
+    // Otherwise just use the table name directly
+    const schema = process.env.FIREBOLT_SCHEMA;
+    this.tableName = schema ? `${schema}.ecommerce` : 'ecommerce';
   }
 
   /**
